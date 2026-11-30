@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Library Management System</h1>
+  <div class="cards">
+    <div class="card"><h3>Books</h3><p>{{ stats.books }}</p></div>
+    <div class="card"><h3>Authors</h3><p>{{ stats.authors }}</p></div>
+    <div class="card"><h3>Members</h3><p>{{ stats.members }}</p></div>
+    <div class="card"><h3>Reviews</h3><p>{{ stats.reviews }}</p></div>
+  </div>
+{% endblock %}

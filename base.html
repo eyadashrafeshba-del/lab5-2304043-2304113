@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title or "Library System" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">Library</a>
+    <a href="{{ url_for('books') }}">Books</a>
+    <a href="{{ url_for('authors') }}">Authors</a>
+    <a href="{{ url_for('members') }}">Members</a>
+    <a href="{{ url_for('search') }}">Search</a>
+    <a href="{{ url_for('above_average') }}">Above Avg</a>
+    <a href="{{ url_for('never_borrowed') }}">Never Borrowed</a>
+    <a href="{{ url_for('best_category') }}">Best Category</a>
+    <a href="{{ url_for('active_members') }}">Active Members</a>
+    <a href="{{ url_for('reviews') }}">Reviews</a>
+    <a href="{{ url_for('countries_people') }}">Countries & People</a>
+    <a href="{{ url_for('add_book') }}">+ Add book</a>
+    <a href="{{ url_for('add_author') }}">+ Add author</a>
+    <a href="{{ url_for('add_member') }}">+ Add member</a>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

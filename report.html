@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ title }}</h1>
+
+  {% for sec in sections %}
+    <h2>{{ sec.heading }}</h2>
+    {% if sec.rows %}
+      <table>
+        <thead>
+          <tr>
+            {% for col in sec.rows[0].keys() %}
+              <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in sec.rows %}
+            <tr>
+              {% for val in row.values() %}
+                <td>{{ val if val is not none else '-' }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No rows found.</p>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

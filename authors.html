@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Authors</h1>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Photo</th><th>Name</th><th>Country</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for a in authors %}
+      <tr>
+        <td>{{ a.author_id }}</td>
+        <td>
+          {% if a.image %}
+            <img src="{{ url_for('static', filename='uploads/' + a.image) }}" width="45">
+          {% else %}-{% endif %}
+        </td>
+        <td>{{ a.name }}</td>
+        <td>{{ a.country or '-' }}</td>
+        <td>
+          <a href="{{ url_for('edit_author', author_id=a.author_id) }}">Edit</a>
+          <form action="{{ url_for('delete_author', author_id=a.author_id) }}" method="post" style="display:inline;">
+            <button type="submit" onclick="return confirm('Delete this author?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

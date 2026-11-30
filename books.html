@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Books</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Cover</th><th>Title</th><th>Author</th><th>Publisher</th><th>Category</th><th>Year</th><th>Price</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in books %}
+      <tr>
+        <td>{{ b.book_id }}</td>
+        <td>
+          {% if b.cover %}
+            <img src="{{ url_for('static', filename='uploads/' + b.cover) }}" width="45">
+          {% else %}-{% endif %}
+        </td>
+        <td>{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td>{{ b.publisher }}</td>
+        <td>{{ b.category }}</td>
+        <td>{{ b.publish_year or '-' }}</td>
+        <td>{{ b.price }}</td>
+        <td>
+          <a href="{{ url_for('edit_book', book_id=b.book_id) }}">Edit</a>
+          <form action="{{ url_for('delete_book', book_id=b.book_id) }}" method="post" style="display:inline;">
+            <button type="submit" onclick="return confirm('Delete this book?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
